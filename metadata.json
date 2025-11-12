@@ -1,0 +1,5 @@
+{
+  "name": " Snake & Chat",
+  "description": "A retro-inspired snake game, like those on classic Nokia phones, combined with a modern AI-powered chatbot using Gemini to answer your questions.",
+  "requestFramePermissions": []
+}
