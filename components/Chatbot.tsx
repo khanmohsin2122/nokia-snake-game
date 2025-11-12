@@ -65,9 +65,9 @@ const Chatbot: React.FC = () => {
   
   const LoadingDots: React.FC = () => (
     <div className="flex items-center space-x-1 p-2">
-      <div className="w-2 h-2 bg-[#c4cfa1] rounded-full animate-bounce [animation-delay:-0.3s]"></div>
-      <div className="w-2 h-2 bg-[#c4cfa1] rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-      <div className="w-2 h-2 bg-[#c4cfa1] rounded-full animate-bounce"></div>
+      <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+      <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+      <div className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></div>
     </div>
   );
 
@@ -78,8 +78,8 @@ const Chatbot: React.FC = () => {
           <div key={index} className={`flex items-end ${msg.author === MessageAuthor.USER ? 'justify-end' : 'justify-start'}`}>
             <div className={`p-2 rounded-md max-w-[85%] text-xs leading-relaxed ${
                 msg.author === MessageAuthor.USER 
-                ? 'bg-[#c4cfa1] text-[#0f380f] border-2 border-[#306230]'
-                : 'bg-[#0f380f] text-[#c4cfa1]'
+                ? 'bg-blue-500 text-white'
+                : 'bg-slate-100 text-slate-800'
             }`}>
               {msg.isLoading ? <LoadingDots /> : msg.text.split('\n').map((line, i) => <p key={i}>{line || '\u00A0'}</p>)}
             </div>
@@ -94,13 +94,13 @@ const Chatbot: React.FC = () => {
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask something..."
           disabled={isLoading}
-          className="flex-grow bg-[#c4cfa1] border-2 border-black text-[#0f380f] px-3 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-[#0f380f] placeholder:text-[#306230] text-xs"
+          className="flex-grow bg-slate-100 border-2 border-slate-900 text-slate-800 px-3 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-500 text-xs"
           aria-label="Chat input"
         />
         <button
           type="submit"
           disabled={isLoading}
-          className="bg-[#0f380f] text-[#c4cfa1] px-4 py-2 rounded-r-md border-y-2 border-r-2 border-black hover:bg-opacity-80 disabled:opacity-50 font-bold"
+          className="bg-blue-500 text-white px-4 py-2 rounded-r-md border-y-2 border-r-2 border-slate-900 hover:bg-blue-600 disabled:opacity-50 font-bold"
           aria-label="Send message"
         >
           &gt;

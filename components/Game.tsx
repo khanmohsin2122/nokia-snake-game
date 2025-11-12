@@ -146,9 +146,9 @@ const Game: React.FC = () => {
             key={i}
             className={`
               aspect-square
-              ${isSnake ? 'bg-[#0f380f]' : 'bg-[#9bbc0f]'} 
+              ${isSnake ? 'bg-blue-600' : 'bg-sky-100'} 
               ${isHead ? 'opacity-90' : ''}
-              ${isFood ? 'bg-red-700 rounded-sm' : ''}
+              ${isFood ? 'bg-red-500' : ''}
             `}
           />
         );
@@ -157,22 +157,22 @@ const Game: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="bg-[#9bbc0f] p-3 rounded-md border-2 border-black">
-        <div className="flex justify-between items-center mb-2 px-1 text-[#0f380f]">
+      <div className="bg-slate-300 p-3 rounded-md border-2 border-slate-900">
+        <div className="flex justify-between items-center mb-2 px-1 text-slate-900">
             <span className="text-sm">SCORE</span>
             <span className="text-lg font-bold">{gameState.score}</span>
         </div>
         <div 
-          className="grid gap-px bg-[#306230] border-2 border-[#0f380f] relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96"
+          className="grid gap-px bg-slate-500 border-2 border-slate-900 relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96"
           style={{ gridTemplateColumns: `repeat(${GRID_SIZE}, 1fr)` }}
         >
           {renderGrid()}
           {gameState.isGameOver && (
             <div className="absolute inset-0 bg-black bg-opacity-60 flex flex-col justify-center items-center text-center p-4">
-              <h2 className="text-2xl text-[#c4cfa1]">GAME OVER</h2>
+              <h2 className="text-2xl text-slate-100">GAME OVER</h2>
               <button
                 onClick={resetGame}
-                className="mt-4 px-4 py-2 bg-[#9bbc0f] text-[#0f380f] rounded-md border-2 border-black hover:bg-[#c4cfa1] focus:outline-none focus:ring-2 focus:ring-black"
+                className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md border-2 border-slate-900 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 aria-label="Restart Game"
               >
                 RESTART
@@ -183,12 +183,12 @@ const Game: React.FC = () => {
       </div>
 
       <div className="mt-4 grid grid-cols-3 grid-rows-2 gap-2 w-48 sm:hidden">
-        <button onClick={() => changeDirection(Direction.UP)} aria-label="Move Up" className="col-start-2 row-start-1 bg-[#9bbc0f] rounded-md border-2 border-black active:bg-[#c4cfa1] flex justify-center items-center h-16"><UpArrow/></button>
-        <button onClick={() => changeDirection(Direction.LEFT)} aria-label="Move Left" className="col-start-1 row-start-2 bg-[#9bbc0f] rounded-md border-2 border-black active:bg-[#c4cfa1] flex justify-center items-center h-16"><LeftArrow/></button>
-        <button onClick={() => changeDirection(Direction.DOWN)} aria-label="Move Down" className="col-start-2 row-start-2 bg-[#9bbc0f] rounded-md border-2 border-black active:bg-[#c4cfa1] flex justify-center items-center h-16"><DownArrow/></button>
-        <button onClick={() => changeDirection(Direction.RIGHT)} aria-label="Move Right" className="col-start-3 row-start-2 bg-[#9bbc0f] rounded-md border-2 border-black active:bg-[#c4cfa1] flex justify-center items-center h-16"><RightArrow/></button>
+        <button onClick={() => changeDirection(Direction.UP)} aria-label="Move Up" className="col-start-2 row-start-1 bg-slate-400 rounded-md border-2 border-slate-900 active:bg-slate-500 flex justify-center items-center h-16"><UpArrow/></button>
+        <button onClick={() => changeDirection(Direction.LEFT)} aria-label="Move Left" className="col-start-1 row-start-2 bg-slate-400 rounded-md border-2 border-slate-900 active:bg-slate-500 flex justify-center items-center h-16"><LeftArrow/></button>
+        <button onClick={() => changeDirection(Direction.DOWN)} aria-label="Move Down" className="col-start-2 row-start-2 bg-slate-400 rounded-md border-2 border-slate-900 active:bg-slate-500 flex justify-center items-center h-16"><DownArrow/></button>
+        <button onClick={() => changeDirection(Direction.RIGHT)} aria-label="Move Right" className="col-start-3 row-start-2 bg-slate-400 rounded-md border-2 border-slate-900 active:bg-slate-500 flex justify-center items-center h-16"><RightArrow/></button>
       </div>
-      <p className="mt-4 text-[10px] text-center hidden sm:block">USE ARROW KEYS OR WASD TO MOVE</p>
+      <p className="mt-4 text-slate-500 text-[10px] text-center hidden sm:block">USE ARROW KEYS OR WASD TO MOVE</p>
     </div>
   );
 };

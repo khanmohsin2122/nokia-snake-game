@@ -2,7 +2,7 @@
 import React from 'react';
 
 const SVGWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-    <svg className="w-8 h-8 text-[#0f380f]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <svg className="w-8 h-8 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         {children}
     </svg>
 );
